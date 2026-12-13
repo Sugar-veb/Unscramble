@@ -7,6 +7,9 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 class GameViewModel : ViewModel() {
     private lateinit var currentWord: String
@@ -46,5 +49,12 @@ class GameViewModel : ViewModel() {
         _uiState.value = GameUiState(
             currentScrambledWord = pickRandomWordAndShuffle()
         )
+    }
+
+    var userGuess by mutableStateOf("")
+        private set
+
+    fun updateUserGuess(guessedWord: String) {
+        userGuess = guessedWord
     }
 }
