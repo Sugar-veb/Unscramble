@@ -5,6 +5,7 @@ import com.example.unscramble.ui.GameViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
+import org.junit.Assert.assertTrue
 
 class GameViewModelTest {
 
@@ -24,5 +25,18 @@ class GameViewModelTest {
 
         assertEquals(20, currentGameUiState.score)
         assertFalse(currentGameUiState.isGuessedWordWrong)
+    }
+
+    @Test
+    fun gameViewModel_WrongWordGuessed_ErrorFlagSet() {
+        var currentGameUiState = viewModel.uiState.value
+
+        viewModel.updateUserGuess("and")
+        viewModel.checkUserGuess()
+
+        currentGameUiState = viewModel.uiState.value
+
+        assertEquals(0, currentGameUiState.score)
+        assertTrue(currentGameUiState.isGuessedWordWrong)
     }
 }
